@@ -1,0 +1,12 @@
+---
+- name: Restart CloudWatch Agent
+  ansible.builtin.command:
+    argv:
+      - /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl
+      - -a
+      - fetch-config
+      - -m
+      - ec2
+      - -c
+      - file:/etc/project2-cloudwatch-config.json
+      - -s

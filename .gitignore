@@ -9,3 +9,16 @@ tfplan
 *.tfplan
 *.pem
 .env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Credentials and private keys
+*.key
+*.ppk
+.env.*
+!.env.example
+project2-ansible-key

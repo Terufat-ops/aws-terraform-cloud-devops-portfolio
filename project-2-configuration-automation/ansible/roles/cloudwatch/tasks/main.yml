@@ -1,0 +1,19 @@
+---
+- name: Install Amazon CloudWatch Agent
+  ansible.builtin.apt:
+    deb: https://amazoncloudwatch-agent.s3.amazonaws.com/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb
+    state: present
+
+- name: Deploy CloudWatch Agent configuration
+  ansible.builtin.template:
+    src: cloudwatch-config.json.j2
+    dest: /etc/project2-cloudwatch-config.json
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart CloudWatch Agent
+
+- name: Enable CloudWatch Agent service
+  ansible.builtin.systemd:
+    name: amazon-cloudwatch-agent
+    enabled: true

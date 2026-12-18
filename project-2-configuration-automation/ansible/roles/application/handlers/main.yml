@@ -1,0 +1,11 @@
+
+---
+- name: Build application image
+  community.docker.docker_image:
+    name: "{{ app_name }}"
+    tag: "{{ image_tag }}"
+    source: build
+    force_source: true
+    build:
+      path: "{{ app_directory }}"
+    state: present

@@ -1,0 +1,16 @@
+---
+- name: Configure and deploy Cloud DevOps Portfolio application
+  hosts: webservers
+  become: true
+
+  vars:
+    app_name: cloud-devops-portfolio
+    app_directory: /opt/cloud-devops-portfolio
+    image_tag: v2
+    docker_image: "{{ app_name }}:{{ image_tag }}"
+    container_port: 5000
+
+  roles:
+    - docker
+    - application
+    - cloudwatch
